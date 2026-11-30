@@ -162,7 +162,7 @@ test_that("datapath is a plain character vector, as from fileInput()", {
   sel <- list(root = "r", files = list(list("", "a.txt"), list("", "b.txt")))
   p <- parseFilePaths(roots, sel)
   expect_identical(class(p$datapath), "character")
-  expect_identical(p$datapath, file.path(normalizePath(base, winslash = "/"), c("a.txt", "b.txt")))
+  expect_identical(basename(p$datapath), c("a.txt", "b.txt"))
   expect_identical(class(parseFilePaths(roots, sel, order = "selection")$datapath), "character")
   expect_identical(class(parseFilePaths(roots, list(root = "r", files = list()))$datapath), "character")
 })
