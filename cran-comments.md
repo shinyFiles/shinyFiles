@@ -41,4 +41,23 @@ text.
 
 ## Reverse dependencies
 
-REVDEP_RESULTS
+We checked all 57 reverse dependencies on CRAN (37 that depend on or import
+shinyFiles, plus 20 that suggest it), running R CMD check on each package's
+source against shinyFiles 0.9.4 from CRAN and against 1.0.0.
+
+* We saw 0 new problems.
+* We failed to check 2 packages, with either version: MVPapp needs
+  nonmem2mrgsolve, which is not on CRAN, and baker needs rjags, which would
+  not build against the check machine's JAGS. baker checked with no errors
+  against both versions in an earlier run.
+
+8 packages (AbSolution, aifeducation, blockr.io, DQAgui, dqcheckrGUI, Eagle,
+pmxcode, shinyMixR) have one ERROR that occurs identically with 0.9.4 and
+1.0.0: failing tests or vignettes unrelated to shinyFiles, or compiled
+dependencies (RcppArmadillo, RcppEigen) that were unavailable on the check
+machine.
+
+An earlier run found one new problem, in blockr.core: `parseFilePaths()`
+returned its paths as `fs_path` rather than plain character, and the package
+compares them with `identical()`. That was fixed before this submission, and
+blockr.core passes against 1.0.0.
